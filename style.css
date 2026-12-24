@@ -1,0 +1,483 @@
+:root {
+  color-scheme: light;
+  --teal: #078eaa;
+  --ink: #202124;
+  --muted: #555b61;
+  --paper: #fff;
+  --shadow: 0 3px 8px rgb(0 0 0 / 18%);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Roboto", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 3.25rem max(6.25vw, calc((100vw - 1200px) / 2)) 5.25rem;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 1.25rem;
+  content: "";
+  background: var(--teal);
+  clip-path: polygon(0 0, 100% 0, 100% 73%, 0 100%);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(360px, 1.35fr);
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.portrait {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 390px;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 27%, #d8b89d 0 12%, transparent 12.5%),
+    radial-gradient(ellipse at 50% 48%, #283b3c 0 27%, transparent 27.5%),
+    linear-gradient(135deg, #b9a18c, #514e4a 48%, #263b3d);
+  box-shadow: var(--shadow);
+}
+
+.portrait::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 58%));
+}
+
+.portrait__initials {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: rgb(255 255 255 / 70%);
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.portrait__name {
+  position: relative;
+  margin: 0 0 0.6rem;
+  color: white;
+  font: 500 clamp(1.8rem, 3vw, 2.6rem) var(--serif);
+  text-align: center;
+  text-shadow: 0 2px 5px rgb(0 0 0 / 50%);
+}
+
+.card {
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.about {
+  padding: 2.25rem 2rem 1.5rem;
+}
+
+.about h2,
+.section-title,
+.contact h2 {
+  margin: 0 0 1rem;
+  font: 500 2rem/1.2 var(--serif);
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  width: 1.35rem;
+  height: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.social-links svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.work {
+  width: min(1120px, 87.5%);
+  margin: 0 auto;
+  padding: 1.25rem 0 5.5rem;
+}
+
+.section-title {
+  margin-bottom: 1.25rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.project-card {
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.project-preview {
+  display: grid;
+  min-height: 205px;
+  place-items: center;
+  padding: 1rem;
+  color: white;
+  text-align: center;
+  font: 500 1.65rem/1.25 var(--serif);
+}
+
+.preview--red { background: #a51e22; }
+.preview--purple { background: #8075c9; }
+.preview--green { background: #5d914f; }
+.preview--pink { background: #c45eb0; }
+.preview--orange { background: #dc9238; }
+.preview--blue { background: #4b9fca; }
+
+.project-card__body {
+  min-height: 112px;
+  padding: 0.8rem 1rem 1rem;
+}
+
+.project-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.project-card h3 {
+  margin: 0;
+  font: 500 1rem var(--serif);
+}
+
+.project-card p {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.project-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.project-actions a {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-actions a:hover,
+.social-links a:hover {
+  color: var(--teal);
+}
+
+.contact {
+  padding: 3.5rem max(6.25vw, calc((100vw - 1120px) / 2));
+  color: white;
+  background: var(--teal);
+}
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 3rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.contact h2 {
+  margin-bottom: 0.8rem;
+}
+
+.contact__details > p {
+  max-width: 330px;
+  margin: 0 0 2rem;
+}
+
+.contact address {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  margin: 0.65rem 0;
+  color: white;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.contact-line:hover {
+  text-decoration: underline;
+}
+
+.contact-line span {
+  width: 1.2rem;
+  text-align: center;
+}
+
+.social-links--footer {
+  justify-content: flex-start;
+  margin-top: 1.8rem;
+}
+
+.social-links--footer a {
+  color: white;
+  font-size: 1.35rem;
+}
+
+.contact-photo {
+  display: grid;
+  min-height: 340px;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 70% 30%, #d7b18e 0 11%, transparent 11.5%),
+    linear-gradient(120deg, transparent 40%, rgb(0 0 0 / 22%)),
+    linear-gradient(135deg, #d0b89d, #64706c 48%, #263d40);
+  box-shadow: var(--shadow);
+}
+
+.contact-photo span {
+  padding: 1rem;
+  color: white;
+  font: 500 2rem/1.25 var(--serif);
+  text-align: center;
+  text-shadow: 0 2px 5px rgb(0 0 0 / 60%);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 2rem 5% 4rem;
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .portrait {
+    min-height: 300px;
+    margin-top: 0.5rem;
+  }
+
+  .portrait__name {
+    font-size: 1.8rem;
+  }
+
+  .about {
+    margin: 2.5rem 0 0 -1.25rem;
+    padding: 1.5rem 1.4rem 1.25rem 2rem;
+  }
+
+  .about h2,
+  .section-title,
+  .contact h2 {
+    font-size: 1.7rem;
+  }
+
+  .about p {
+    font-size: 0.9rem;
+  }
+
+  .work {
+    width: 86%;
+    padding-top: 0.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .project-preview {
+    min-height: 175px;
+  }
+
+  .contact {
+    padding: 2.5rem 6%;
+  }
+
+  .contact__inner {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 1.5rem;
+  }
+
+  .contact-photo {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .hero::before {
+    inset: 0 0 3rem;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .portrait {
+    width: min(78%, 300px);
+    min-height: 340px;
+    margin: 0 auto;
+  }
+
+  .portrait__name {
+    font-size: 2rem;
+  }
+
+  .about {
+    width: 100%;
+    margin: 1.5rem 0 0;
+    padding: 0.5rem 0.75rem 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+  }
+
+  .about h2,
+  .section-title,
+  .contact h2 {
+    font-size: 1.75rem;
+  }
+
+  .about p {
+    margin: 0.75rem auto;
+    max-width: 440px;
+    font-size: 0.92rem;
+  }
+
+  .about .social-links {
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+
+  .work {
+    width: min(100% - 2.5rem, 420px);
+    padding: 1.5rem 0 3.5rem;
+  }
+
+  .section-title {
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-preview {
+    min-height: 190px;
+    font-size: 1.6rem;
+  }
+
+  .project-card__body {
+    min-height: 105px;
+  }
+
+  .contact {
+    padding: 2.5rem 1.5rem 0;
+  }
+
+  .contact__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .contact__details {
+    text-align: center;
+  }
+
+  .contact__details > p {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .contact address {
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-line {
+    justify-content: center;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .social-links--footer {
+    justify-content: center;
+  }
+
+  .contact-photo {
+    min-height: 260px;
+    margin: 0 -1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
