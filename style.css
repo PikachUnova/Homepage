@@ -170,12 +170,36 @@ a {
   font: 500 1.65rem/1.25 var(--serif);
 }
 
-.preview--red { background: #a51e22; }
-.preview--purple { background: #8075c9; }
-.preview--green { background: #5d914f; }
-.preview--pink { background: #c45eb0; }
-.preview--orange { background: #dc9238; }
-.preview--blue { background: #4b9fca; }
+.preview--1 { background-image: url("../odin-recipes/Luncheon.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+ }
+.preview--2 { background-image: url("../Calculator/Calculator.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.preview--3 { background-image: url("../Sign-up-Form/MyChar.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.preview--4 { background-image: url("../Admin-Dashboard/DashBoard.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.preview--5 { background-image: url("../Etch-a-Sketch/EASK.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.preview--6 { background-image: url("../Rock-Paper-Scissors/RPC.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
 .project-card__body {
   min-height: 112px;
